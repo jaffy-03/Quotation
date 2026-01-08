@@ -48,7 +48,7 @@ app.post("/download-pdf", async (req, res) => {
 
     const browser = await puppeteer.launch({ headless: "new" });
     const page = await browser.newPage();
-    await page.goto(`http://localhost:${PORT}`, { waitUntil: "networkidle0" });
+    await page.goto(`https://tigerborewellsquotation.vercel.app:${PORT}`, { waitUntil: "networkidle0" });
 
     await page.evaluate(
       (inputs, flags, extraRows, quotationNo) => {
