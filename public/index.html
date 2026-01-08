@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quotation Table</title>
+  <style>
+    table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 7px double navy;   /* double border on outer edges */
+}
+
+th, td {
+  border: 3px solid navy;    /* single border for inner cells */
+  padding: 3px;
+  text-align: center;
+}
+
+#head1 {
+  color: red; 
+  font-size: 30px;
+  font-family: "Arial Black", Arial, sans-serif; 
+  font-weight: normal;
+  margin: 0;
+  width: 100%;
+}
+
+#tagline {
+  color: navy; 
+  font-size: 13.5px; 
+  font-family: "Arial Black", Arial, sans-serif; 
+  margin: 5px 0 0;
+}
+
+.contact-numbers { 
+  font-family: Arial, sans-serif; 
+  font-size: 14px; 
+  font-weight: bold; 
+  color: red; 
+  line-height: 1.4; 
+  margin-left: 10px; 
+}
+
+.contact-numbers p { 
+  margin: 2px 0; 
+} 
+
+.contact-numbers .sub-cell { 
+  padding-left: 40px;
+}
+
+.contact-info {
+  text-align: right;
+  font-size: 14px;
+  color: red;
+}
+
+.bill-line {
+  border-top: 3px solid navy;
+  margin: 10px -5px; 
+  position: relative;
+  text-align: center;
+}
+
+#bill-box {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  padding: 3px 12px;
+  border: 2px solid navy;
+  font-weight: bold;
+  color: navy;
+  font-size: 16px;
+  width: 130px;
+  text-align: center; 
+}
+
+#bill-box input {
+  border: 1.5px solid navy;
+  padding: 3px 10px;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  outline: none;
+  width: 180px;
+}
+
+#bill-box input::placeholder {
+  font-size: 16px;
+  font-weight: bold;
+  color: gray;
+  text-align: center;
+}
+
+.input-date {
+  border: none;
+  border-bottom: 2px dotted navy;
+  background: transparent;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  color: navy;
+  padding: 2px 4px;
+  width: 120px;
+}
+
+#bill-no {
+  font-weight: bold;
+  text-align: left;
+  padding-left: 10px;
+  font-size: 18px;
+  color: black;
+}
+
+span {
+  color: navy;
+  padding-left: 6px;
+}
+
+.input-date:focus {
+  outline: none;
+}
+
+.to-line-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.to-line {
+  display: flex;
+  align-items: center;
+}
+
+.to-line .label {
+  font-weight: bold;
+  color: navy;
+  font-size: 17px;
+  margin-right: 10px;
+  min-width: 20px;
+}
+
+.input-line {
+  border: none;
+  border-bottom: 2px dotted navy;
+  background: transparent;
+  font-family: Arial, sans-serif;
+  font-size: 18px;
+  color: black;
+  padding: 2px 4px;
+  flex: 1;
+}
+
+.input-line:focus {
+  outline: none;
+}
+
+.dotted-line {
+  border-bottom: 2px dotted navy;
+  width: 100%;
+  height: 0;
+  padding-bottom: 30px;
+}
+.header-row td,
+.header-row th {
+  border: none;
+}
+.header-row1 {
+  border-bottom: none;
+}
+
+.particulars {
+  text-align: left;
+  padding-left: 10px;
+}
+
+#tableBody {
+  color: navy;
+}
+
+.headRow {
+  color: navy;
+}
+
+.dash-input {
+  width: 40px;
+  border: none;
+  border-bottom: 2px dotted navy;
+  text-align: center;
+  font-size: 14px;
+  background: transparent;
+}
+
+.dash-input:focus {
+  outline: none;
+}
+
+.tableRow input {
+  border: none;
+  outline: none;
+  text-align: center;
+  background: transparent;
+  font-size: 16px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#note td {
+  text-align: left;
+  padding: 5px 10px 10px 10px;
+}
+
+.note-label {
+  font-weight: bold;
+  margin-bottom: 2px;
+  margin-top: 0;
+}
+
+.notes {
+  margin: 0 0 2px 25px;
+  line-height: 1.4;
+  font-weight: bold;
+}
+
+#note {
+  border-bottom: none;
+}
+
+#footer td {
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  border-bottom: 2px solid navy;
+  padding: 12px;
+  padding-top: 30px;
+  font-weight: bold;
+}
+
+.footer-left {
+  text-align: left;
+  font-size: 15px;
+}
+
+.footer-center {
+  text-align: center;
+  font-size: 15px;
+}
+
+.footer-right {
+  text-align: center;
+  font-size: 18px;
+  color: red;
+}
+
+.header-row2 th {
+  border: none;
+}
+
+.no-top-bottom td {
+  border-top: none !important;
+  border-bottom: none !important;
+}
+
+.no-top-bottom + tr td {
+  border-top: none !important;
+}
+
+.no-bottom td {
+  border-bottom: none !important;
+}
+
+.no-top td {
+  border-top: none !important;
+}
+
+td.sno {
+  vertical-align: top;
+  text-align: center;
+}
+
+#grand-total {
+  outline: none;
+  border: none;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+  padding: 5px 10px;
+  width: 95%;
+  box-sizing: border-box;
+  background-color: #fff;
+}
+
+#grand-total:focus {
+  outline: none;
+}
+
+/* ----------------------- A4 Page Styles ----------------------- */
+#quotation-div {
+  width: 100%;              /* responsive */
+  max-width: 210mm;         /* fit inside A4 */
+  padding: 10px;
+  margin: auto;
+  box-sizing: border-box;
+  background: white;
+  border: 1px solid #ccc;
+}
+
+/* Prevent row splitting */
+tr { 
+  page-break-inside: avoid; 
+}
+
+/* Force manual break if needed */
+.pagebreak {
+  page-break-before: always;
+}
+
+.t1{
+    border-top: solid;
+}
+@media print {
+  body, html {
+    margin: 0;
+    padding: 0;
+  }
+  .actions {
+    display: none;
+  }
+  table, tr, td, th {
+    page-break-inside: avoid !important;
+  }
+  #quotation-div {
+    width: 210mm;
+    page-break-after: auto;
+    height: 297mm;
+    padding: 0;
+    margin: 0;
+    border: none;
+    box-sizing: border-box;
+  }
+
+  table {
+    page-break-inside: auto;
+  }
+
+  tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+}
+tr, td, th {
+    page-break-inside: avoid;
+}
+thead { display: table-header-group; }
+tfoot { display: table-footer-group; }
+.fino{
+  color: black;
+  display: none;
+  font-size: 14px;
+}
+th:first-child,
+td.sno {
+  width: 30px;   /* adjust as per your need (30–50px works well) */
+  max-width: 40px;
+  text-align: center;
+  white-space: nowrap;
+}
+/* S.No column small */
+th:first-child,
+td.sno {
+  width: 40px;
+  text-align: center;
+}
+
+/* Particulars column wider */
+th.particulars,
+td.particulars {
+  width: 35%;         /* adjust this % as needed */
+  text-align: left;
+  padding-left: 8px;
+}
+
+/* Rate Rs / Ps equal width & centered */
+/* Rs column wider */
+.header-row1 th:nth-child(4),
+.header-row2 th:nth-child(1),
+td.rate-rs {
+  width: 80px;       /* adjust if needed */
+  text-align: center;
+}
+
+/* Ps column narrower */
+.header-row1 th:nth-child(5),
+.header-row2 th:nth-child(2),
+td.rate-ps {
+  width: 50px;       /* smaller than Rs */
+  text-align: center;
+}
+</style>
+</head>
+<body>
+  <div id="quotation-div">
+    <table class="header-row1">
+      <thead>
+        <tr class="header-row">
+          <td colspan="2"><img id="logo" src="/logo.jpeg" alt="Logo"></td>
+          <td colspan="4">
+            <p id="head1">TIGER BOREWELLS</p>
+            <p id="tagline">
+              DEEP BOREWLLL DRILLING CONTRACTORS<br>
+              8/126, G.S.T. Road, PALLAVARAM, Chennai - 43.<br>
+              E-mail: tigerborewells@gmail.com
+            </p>
+          </td>
+          <td>
+            <div class="contact-numbers">
+              <p><strong>Ph:</strong> 044-2264 1501</p>
+              <p><strong>Cell:</strong> 98401 07557</p>
+              <p class="sub-cell">73730 07557</p>
+              <p class="sub-cell">99401 82433</p>
+              <p class="sub-cell">99429 07557</p>
+              <p class="sub-cell">98427 07557</p>
+              <p class="sub-cell">98429 07557</p>
+            </div>
+          </td>
+        </tr>
+        <tr class="header-row">
+          <td colspan="7">
+            <div class="bill-line">
+              <input type="text" id="bill-box" placeholder="Quotation / BILL">
+            </div>
+          </td>
+        </tr>
+        <tr class="header-row">
+          <td id="bill-no" colspan="2">No: <span>9000</span></td>
+          <td colspan="4"></td>
+          <td style="font-weight: bold;">Date:
+            <input type="date" class="input-date">
+          </td>
+        </tr>
+        <tr class="header-row">
+          <td colspan="7">
+            <div class="to-line-wrapper">
+              <div class="to-line">
+                <span class="label">To M/s</span>
+                <input type="text" class="input-line" placeholder="Customer / Company Name">
+              </div>
+              <div class="dotted-line"></div>
+            </div>
+          </td>
+        </tr>
+      </thead>
+    </table>
+    <table class="t1">
+    <thead>
+<!-- First header row -->
+    <tr class="headRow">
+      <th rowspan="2">S.No</th>
+      <th rowspan="2" colspan="2" class="particulars">Particulars</th>
+      <th colspan="2" class="header-row1">Rate (Rs)</th>
+      <th rowspan="2">Total Qty</th>
+      <th rowspan="2">Total Amount</th>
+    </tr>
+
+    <!-- Second header row -->
+    <tr class="headRow header-row2">
+      <th>Rs</th>
+      <th>Ps</th>
+    </tr>
+  </thead>
+    <tbody id="tableBody">
+      <tr class="no-bottom">
+        <td rowspan="9" class="sno">1</td>
+        <td colspan="2" class="particulars" style=" font-size: 14.5px;">6.5" Drilling Charges per feet - 0' to 100'</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+      </tr>
+      <tr class="tableRow no-top-bottom">
+        <td colspan="2" class="particulars">0' to 100'</td>
+        <td><input type="number" class="value-input rate-rs" oninput="calculateRow(this)"></td>
+        <td><input type="number" class="value-input rate-ps" oninput="calculateRow(this)"></td>
+        <td><input type="number" class="value-input qty" oninput="calculateRow(this)"></td>
+        <td ><input type="text" class="value-input amt-rs" readonly></td>
+      </tr>
+      <tr class="tableRow no-top-bottom">
+        <td colspan="2"class="particulars">101' to 200'</td>
+        <td><input type="number" class="value-input rate-rs" oninput="calculateRow(this)"></td>
+        <td><input type="number" class="value-input rate-ps" oninput="calculateRow(this)"></td>
+        <td><input type="number" class="value-input qty" oninput="calculateRow(this)"></td>
+        <td><input type="text" class="value-input amt-rs" readonly></td>
+      </tr>
+      <tr class="tableRow no-top-bottom">
+        <td colspan="2" class="particulars">201' to 300'</td>
+        <td><input type="number" class="value-input rate-rs" oninput="calculateRow(this)"></td>
+        <td><input type="number" class="value-input rate-ps" oninput="calculateRow(this)"></td>
+        <td><input type="number" class="value-input qty" oninput="calculateRow(this)"></td>
+        <td><input type="text" class="value-input amt-rs" readonly></td>
+      </tr>
+      <tr class="tableRow no-top-bottom">
+        <td colspan="2" class="particulars">301' to 400'</td>
+        <td><input type="number" class="value-input rate-rs" oninput="calculateRow(this)"></td>
+        <td><input type="number" class="value-input rate-ps" oninput="calculateRow(this)"></td>
+        <td><input type="number" class="value-input qty" oninput="calculateRow(this)"></td>
+        <td><input type="text" class="value-input amt-rs" readonly></td>
+      </tr>
+      <tr class="tableRow no-top-bottom">
+        <td colspan="2" class="particulars">401' to 500'</td>
+        <td><input type="number" class="value-input rate-rs" oninput="calculateRow(this)"></td>
+        <td><input type="number" class="value-input rate-ps" oninput="calculateRow(this)"></td>
+        <td><input type="number" class="value-input qty" oninput="calculateRow(this)"></td>
+        <td><input type="text" class="value-input amt-rs" readonly></td>
+      </tr>
+      <tr class="no-top-bottom">
+        <td colspan="2" class="particulars">
+          <input type="text" class="dash-input" maxlength="4"> 
+          to 
+          <input type="text" class="dash-input" maxlength="4">
+        </td>
+        <td class="tableRow"><input type="number" class="value-input rate-rs" oninput="calculateRow(this)"></td>
+        <td class="tableRow"><input type="number" class="value-input rate-ps" oninput="calculateRow(this)"></td>
+        <td class="tableRow"><input type="number" class="value-input qty" oninput="calculateRow(this)"></td>
+        <td class="tableRow"><input type="text" class="value-input amt-rs" readonly></td>
+      </tr>
+      <tr class="no-top-bottom">
+        <td colspan="2" class="particulars">
+          <input type="text" class="dash-input" maxlength="4"> 
+          to 
+          <input type="text" class="dash-input" maxlength="4">
+        </td>
+        <td class="tableRow"><input type="number" class="value-input rate-rs" oninput="calculateRow(this)"></td>
+        <td class="tableRow"><input type="number" class="value-input rate-ps" oninput="calculateRow(this)"></td>
+        <td class="tableRow"><input type="number" class="value-input qty" oninput="calculateRow(this)"></td>
+        <td class="tableRow"><input type="text" class="value-input amt-rs" readonly></td>
+      </tr>
+      <tr class="no-top-bottom">
+        <td colspan="2" class="particulars">
+          <input type="text" class="dash-input" maxlength="4"> 
+          to 
+          <input type="text" class="dash-input" maxlength="4">
+        </td>
+        <td class="tableRow"><input type="number" class="value-input rate-rs" oninput="calculateRow(this)"></td>
+        <td class="tableRow"><input type="number" class="value-input rate-ps" oninput="calculateRow(this)"></td>
+        <td class="tableRow"><input type="number" class="value-input qty" oninput="calculateRow(this)"></td>
+        <td class="tableRow"><input type="text" class="value-input amt-rs" readonly></td>
+      </tr>
+      <tr class="tableRow no-top-bottom">
+        <td>2</td>
+        <td colspan="2" class="particulars">10" P.V.C. Pipe Per Feet<span class="fino">(Finolux 4kg)</td>
+        <td><input type="number" class="value-input rate-rs" oninput="calculateRow(this)"></td>
+        <td><input type="number" class="value-input rate-ps" oninput="calculateRow(this)"></td>
+        <td><input type="number" class="value-input qty" oninput="calculateRow(this)"></td>
+        <td><input type="text" class="value-input amt-rs" readonly></td>
+      </tr>
+      <tr class="tableRow no-top-bottom">
+        <td>3</td>
+        <td colspan="2" class="particulars">7" P.V.C. Pipe Per Feet <span class="fino">(Finolux 6kg)</td>
+        <td><input type="number" class="value-input rate-rs" oninput="calculateRow(this)"></td>
+        <td><input type="number" class="value-input rate-ps" oninput="calculateRow(this)"></td>
+        <td><input type="number" class="value-input qty" oninput="calculateRow(this)"></td>
+        <td><input type="text" class="value-input amt-rs" readonly></td>
+      </tr>
+      <tr class="tableRow no-top-bottom">
+        <td>4</td>
+        <td colspan="2" class="particulars">5" Slotted P.V.C. Pipe Per Feet <span class="fino">(Finolux 4kg)</td>
+        <td><input type="number" class="value-input rate-rs" oninput="calculateRow(this)"></td>
+        <td><input type="number" class="value-input rate-ps" oninput="calculateRow(this)"></td>
+        <td><input type="number" class="value-input qty" oninput="calculateRow(this)"></td>
+        <td><input type="text" class="value-input amt-rs" readonly></td>   
+      </tr>
+      <tr class="tableRow no-top-bottom">
+        <td rowspan="3" class="sno">5</td>
+        <td colspan="2" class="particulars">Labour Batta</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><input type="number" class="value-input amt-rs" oninput="updateGrandTotal()"></td>
+      </tr>
+      <tr class="tableRow no-top-bottom">
+        <td colspan="2" class="particulars">*Minimum Drilling Charge......</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><input type="number" class="value-input amt-rs" oninput="updateGrandTotal()"></td>
+      </tr>
+      <tr class="tableRow">
+        <td colspan="2" class="particulars">*Advance.......</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><input type="number" class="value-input amt-rs" oninput="updateGrandTotal()"></td>
+      </tr>
+      <tr id="grand-total-row">
+        <td colspan="5" style="text-align:right; font-weight:bold;">TOTAL:</td>
+        <td colspan="2">
+          <input type="text" id="grand-total" readonly>
+        </td>
+      </tr>
+      <tr id="note" class="no-bottom">
+        <td colspan="7" class="note-text">
+          <p class="note-label">Note:</p>
+          <p class="notes">1. No Guarantee for quantity and quality of water</p>
+          <p class="notes">2. If sand or boulders come across while drilling, further boring is impossible</p>
+        </td>
+      </tr>
+
+      <tr id="footer">
+        <td colspan="2" class="footer-left">Party's Signature</td>
+        <td colspan="3" class="footer-center">Visit us on: www.tigerborewells.co.in</td>
+        <td colspan="2" class="footer-right"><span style="color: black; font-size: 16px;">John Isiah Vincent T</span><br>For TIGER BOREWELLS</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="actions"> 
+    <button onclick="downloadPDF()">⬇ Download PDF</button>
+    <button id="add-row-btn">➕ Add Row</button>
+    <button onclick="showFino()">Add Text</button>
+    <button onclick="hideFino()">Remove Text</button>
+  </div>
+  <script>
+function calculateRow(input) {
+  const row = input.closest('tr');
+  const rateRs = parseFloat(row.querySelector('.rate-rs')?.value) || 0;
+  const ratePs = parseFloat(row.querySelector('.rate-ps')?.value) || 0;
+  const qty = parseFloat(row.querySelector('.qty')?.value) || 0;
+
+  // Total in paise (avoid floating errors)
+  const totalPaise = Math.round(((rateRs * 100) + ratePs) * qty);
+
+  const amtRsInput = row.querySelector('.amt-rs');
+  const amtPsInput = row.querySelector('.amt-ps');
+
+  if (amtRsInput) amtRsInput.value = totalPaise > 0 ? Math.floor(totalPaise / 100) : '';
+  if (amtPsInput) amtPsInput.value = totalPaise > 0 ? (totalPaise % 100).toString().padStart(2, '0') : '';
+
+  updateGrandTotal();
+}
+
+function updateGrandTotal() {
+  let totalPaise = 0;
+
+  document.querySelectorAll('#tableBody tr').forEach(row => {
+    const rs = parseFloat(row.querySelector('.amt-rs')?.value) || 0;
+    const ps = parseFloat(row.querySelector('.amt-ps')?.value) || 0;
+    totalPaise += (rs * 100) + ps;
+  });
+
+  const grandRs = Math.floor(totalPaise / 100);
+  const grandPs = totalPaise % 100;
+
+  const grandInput = document.getElementById('grand-total');
+  if (grandInput) {
+    grandInput.value = grandRs + '.' + grandPs.toString().padStart(2, '0');
+  }
+}
+async function downloadPDF() {
+  // Gather all input values
+  const inputs = {};
+  document.querySelectorAll("input").forEach((input, i) => {
+    inputs[i] = input.value;
+  });
+
+  // Detect if FINO text is visible
+  const showFino = [...document.querySelectorAll(".fino")]
+    .some(el => window.getComputedStyle(el).display !== "none");
+
+  // Collect actual extra rows (not just a boolean)
+  const extraRows = [...document.querySelectorAll("#tableBody .extra-row")]
+    .map(row => row.outerHTML);
+
+  // Prepare payload for server
+  const payload = {
+    inputs,
+    flags: { showFino },
+    extraRows   // send real rows
+  };
+
+  try {
+    const response = await fetch("/download-pdf", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+
+    if (!response.ok) return alert("PDF generation failed!");
+
+    const blob = await response.blob();
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "Quotation.pdf";
+    link.click();
+
+  } catch (err) {
+    console.error(err);
+    alert("Error generating PDF: " + err.message);
+  }
+}
+// ================== Load Quotation No ==================
+async function updateQuotationNo() {
+  try {
+    const res = await fetch('/current-quote');
+    const data = await res.json();
+    document.querySelector('#bill-no span').textContent = data.quotationNo;
+  } catch (err) {
+    console.error("Error fetching quotation number:", err);
+  }
+}
+updateQuotationNo();
+
+// ================== PDF Download ==================
+async function downloadPDF() {
+  const inputs = {};
+  document.querySelectorAll("input").forEach((input, i) => {
+    inputs[i] = input.value;
+  });
+
+  const showFino = [...document.querySelectorAll(".fino")]
+    .some(el => window.getComputedStyle(el).display !== "none");
+
+  const extraRows = [...document.querySelectorAll("#tableBody .extra-row")]
+    .map(row => row.outerHTML);
+
+  const payload = {
+    inputs,
+    flags: { showFino },
+    extraRows
+  };
+
+  try {
+    const response = await fetch("/download-pdf", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+
+    if (!response.ok) return alert("PDF generation failed!");
+
+    const blob = await response.blob();
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "Quotation.pdf";
+    link.click();
+
+    // 🔥 Refresh quotation number immediately after download
+    updateQuotationNo();
+
+  } catch (err) {
+    console.error(err);
+    alert("Error generating PDF: " + err.message);
+  }
+}
+
+// ================== FINO ==================
+function showFino() {
+  document.querySelectorAll('.fino').forEach(el => el.style.display = 'inline');
+}
+function hideFino() {
+  document.querySelectorAll('.fino').forEach(el => el.style.display = 'none');
+}
+
+// ================== TABLE Calculations ==================
+function calculateRow(input) {
+  const row = input.closest('tr');
+  const rateRs = parseFloat(row.querySelector('.rate-rs')?.value) || 0;
+  const ratePs = parseFloat(row.querySelector('.rate-ps')?.value) || 0;
+  const qty = parseFloat(row.querySelector('.qty')?.value) || 0;
+
+  const totalPaise = Math.round(((rateRs * 100) + ratePs) * qty);
+
+  const amtRsInput = row.querySelector('.amt-rs');
+  if (amtRsInput) amtRsInput.value = totalPaise > 0 ? Math.floor(totalPaise / 100) : '';
+
+  updateGrandTotal();
+}
+
+function updateGrandTotal() {
+  let totalPaise = 0;
+  document.querySelectorAll('#tableBody tr').forEach(row => {
+    const rs = parseFloat(row.querySelector('.amt-rs')?.value) || 0;
+    totalPaise += (rs * 100);
+  });
+
+  const grandRs = Math.floor(totalPaise / 100);
+  const grandInput = document.getElementById('grand-total');
+  if (grandInput) grandInput.value = grandRs;
+}
+
+// ================== Add Row ==================
+const addRowBtn = document.getElementById('add-row-btn');
+if (addRowBtn) {
+  addRowBtn.addEventListener('click', () => {
+    const tableBody = document.getElementById('tableBody');
+    const newRow = document.createElement('tr');
+    newRow.classList.add('no-top-bottom', 'tableRow', 'extra-row');
+
+    newRow.innerHTML = `
+      <td colspan="2" class="particulars">
+        <div style="display: flex; align-items: center; gap: 4px; justify-content: flex-start;">
+          <input type="text" class="dash-input" maxlength="4">
+          <span>to</span>
+          <input type="text" class="dash-input" maxlength="4">
+        </div>
+      </td>
+      <td><input type="number" class="value-input rate-rs" oninput="calculateRow(this)"></td>
+      <td><input type="number" class="value-input rate-ps" oninput="calculateRow(this)"></td>
+      <td><input type="number" class="value-input qty" oninput="calculateRow(this)"></td>
+      <td><input type="text" class="value-input amt-rs" readonly></td>
+    `;
+
+    tableBody.appendChild(newRow);
+  });
+}
+
+function showFino() {
+  document.querySelectorAll('.fino').forEach(el => el.style.display = 'inline');
+}
+
+function hideFino() {
+  document.querySelectorAll('.fino').forEach(el => el.style.display = 'none');
+}
+</script>
+</body>
+</html>
